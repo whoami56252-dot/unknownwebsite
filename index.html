@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Snapchat</title>
+
+    <style>
+        body {
+            background: #FFFC00;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 360px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .logo {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin: 5px;
+        }
+
+        .sub {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 95%;
+            padding: 12px;
+            border: none;
+            background: black;
+            color: white;
+            border-radius: 12px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            background: #222;
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        #messages {
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/en/c/c4/Snapchat_logo.svg" width="80">
+        </div>
+
+        <h2>Snapchat</h2>
+
+        <p class="sub">get 900+ filters</p>
+
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="text" id="message" placeholder="Write message">
+
+        <button onclick="saveMsg()">Open</button>
+        <button onclick="openLock()">Open Lock</button>
+
+        <div id="messages"></div>
+
+        <p class="note">official snapchat</p>
+
+    </div>
+
+    <script>
+
+        function saveMsg() {
+
+            let name = document.getElementById("name").value.trim();
+            let msg = document.getElementById("message").value.trim();
+
+            if (name === "" || msg === "") {
+                alert("Enter both name and message");
+                return;
+            }
+
+            let msgs = JSON.parse(localStorage.getItem("eidmsgs")) || [];
+
+            if (msgs.length >= 500) {
+                alert("Lock folder full. Maximum 500 messages allowed!");
+                return;
+            }
+
+            msgs.push({ name: name, message: msg });
+            localStorage.setItem("eidmsgs", JSON.stringify(msgs));
+
+            alert("Advance Eid Mubarak Dear 🎉");
+
+            document.getElementById("name").value = "";
+            document.getElementById("message").value = "";
+        }
+
+        function openLock() {
+
+            let pass = prompt("Enter password");
+
+            if (pass === "jee1234") {
+
+                let msgs = JSON.parse(localStorage.getItem("eidmsgs")) || [];
+
+                if (msgs.length === 0) {
+                    document.getElementById("messages").innerHTML = "No messages yet.";
+                    return;
+                }
+
+                let html = "<h3>Locked Messages</h3>";
+
+                msgs.forEach(function (m, i) {
+                    html += `<p><strong>${i + 1}. ${m.name}</strong>: ${m.message}</p>`;
+                });
+
+                document.getElementById("messages").innerHTML = html;
+
+            } else {
+
+                document.getElementById("messages").innerHTML = "Wrong Password ❌";
+                alert("Wrong Password ❌");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
